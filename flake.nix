@@ -19,7 +19,7 @@
           cargoLock.lockFile = ./Cargo.lock;
           installPhase = ''
             runHook preInstall
-            install -Dm755 target/release/archive_tarpit $out/bin/archive-tarpit
+            install -Dm755 target/${pkgs.stdenv.hostPlatform.rust.cargoShortTarget}/release/archive_tarpit $out/bin/archive-tarpit
             cp -r static $out/static
             runHook postInstall
           '';

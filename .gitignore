@@ -1,0 +1,38 @@
+# Rust / Cargo
+/target/
+
+# Nix build and development artifacts
+/result
+/result-*
+.direnv/
+/.devenv/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# Logs and runtime output
+*.log
+/logs/
+
+# IDE and editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Operating-system files
+.DS_Store
+Thumbs.db
+
+# Coverage and profiling output
+/coverage/
+*.profraw
+*.profdata
+
+# Temporary files
+/tmp/
+*.tmp

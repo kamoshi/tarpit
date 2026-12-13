@@ -19,7 +19,7 @@
           cargoLock.lockFile = ./Cargo.lock;
           installPhase = ''
             runHook preInstall
-            archive_bin=$(find target -type f -path '*/release/archive-tarpit' -print -quit)
+            archive_bin=$(find target -type f -path '*/release/archive_tarpit' -print -quit)
             test -n "$archive_bin"
             install -Dm755 "$archive_bin" $out/bin/archive-tarpit
             cp -r static $out/static
@@ -45,7 +45,12 @@
           ];
         };
       });
-      nixosModules.default = import ./nix/module.nix;
+      nixosModules.default =
+        { pkgs, ... }:
+        {
+          imports = [ (import ./nix/module.nix) ];
+          services.archive-tarpit.package = self.packages.${pkgs.system}.default;
+        };
       formatter = forAllSystems (pkgs: pkgs.nixpkgs-fmt);
     };
 }
